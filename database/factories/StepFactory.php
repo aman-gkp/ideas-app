@@ -1,0 +1,28 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Step;
+use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Models\Idea;
+
+/**
+ * @extends Factory<Step>
+ */
+class StepFactory extends Factory
+{
+    /**
+     * Define the model's def
+     * ault state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'idea_id' => Idea::factory(),
+            'description' => fake()->sentence(),
+            'completed' => fake()->boolean(),
+        ];
+    }
+}
